@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Twitter, Github } from "lucide-react";
+import { Mail, Linkedin, Twitter, Github, ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -36,78 +36,102 @@ const Footer = () => {
   ];
 
   return (
-    <footer id="contact" className="bg-primary text-primary-foreground">
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Brand column */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 rounded-xl gradient-accent flex items-center justify-center">
-                <span className="text-accent-foreground font-bold text-xl">K</span>
-              </div>
-              <span className="font-bold text-2xl">KoviraAI</span>
-            </div>
-            <p className="text-primary-foreground/70 mb-6 max-w-md leading-relaxed">
-              Connecting the world's top AI talent with innovative companies. 
-              Building the future of AI workforce, one connection at a time.
-            </p>
-            
-            {/* Contact email */}
-            <a 
-              href="mailto:kovira.aai@gmail.com"
-              className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
-            >
-              <Mail className="w-5 h-5" />
-              kovira.aai@gmail.com
-            </a>
+    <footer id="contact" className="relative overflow-hidden">
+      {/* Gradient top border */}
+      <div className="h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
+      
+      <div className="bg-primary text-primary-foreground">
+        {/* Main footer content */}
+        <div className="container mx-auto px-6 py-20">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+            {/* Brand column */}
+            <div className="lg:col-span-2">
+              <motion.a 
+                href="#"
+                className="inline-flex items-center gap-3 mb-8 group"
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="w-12 h-12 rounded-2xl gradient-accent flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+                  <span className="text-accent-foreground font-bold text-2xl">K</span>
+                </div>
+                <span className="font-bold text-3xl tracking-tight">KoviraAI</span>
+              </motion.a>
+              
+              <p className="text-primary-foreground/70 mb-8 max-w-sm leading-relaxed text-lg">
+                Connecting the world's top AI talent with innovative companies. 
+                Building the future of AI workforce, one connection at a time.
+              </p>
+              
+              {/* Contact email */}
+              <motion.a 
+                href="mailto:kovira.aai@gmail.com"
+                whileHover={{ x: 5 }}
+                className="inline-flex items-center gap-3 text-accent hover:text-accent/80 transition-colors font-medium text-lg mb-8 group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center">
+                  <Mail className="w-5 h-5" />
+                </div>
+                kovira.aai@gmail.com
+                <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+              </motion.a>
 
-            {/* Social links */}
-            <div className="flex gap-4 mt-6">
-              {socialLinks.map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.href}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent/20 transition-colors"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5" />
-                </motion.a>
-              ))}
-            </div>
-          </div>
-
-          {/* Link columns */}
-          {footerLinks.map((column, index) => (
-            <div key={index}>
-              <h4 className="font-semibold mb-4 text-primary-foreground">
-                {column.title}
-              </h4>
-              <ul className="space-y-3">
-                {column.links.map((link, linkIndex) => (
-                  <li key={linkIndex}>
-                    <a
-                      href={link.href}
-                      className="text-primary-foreground/70 hover:text-accent transition-colors text-sm"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
+              {/* Social links */}
+              <div className="flex gap-3">
+                {socialLinks.map((social, index) => (
+                  <motion.a
+                    key={index}
+                    href={social.href}
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-12 h-12 rounded-xl bg-primary-foreground/10 flex items-center justify-center hover:bg-accent/30 hover:shadow-lg transition-all"
+                    aria-label={social.label}
+                  >
+                    <social.icon className="w-5 h-5" />
+                  </motion.a>
                 ))}
-              </ul>
+              </div>
             </div>
-          ))}
+
+            {/* Link columns */}
+            {footerLinks.map((column, index) => (
+              <div key={index}>
+                <h4 className="font-bold mb-6 text-lg text-primary-foreground">
+                  {column.title}
+                </h4>
+                <ul className="space-y-4">
+                  {column.links.map((link, linkIndex) => (
+                    <li key={linkIndex}>
+                      <motion.a
+                        href={link.href}
+                        whileHover={{ x: 4 }}
+                        className="text-primary-foreground/60 hover:text-accent transition-colors inline-flex items-center gap-1 group"
+                      >
+                        {link.name}
+                        <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </motion.a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-primary-foreground/50 text-sm">
-            © {currentYear} KoviraAI. All rights reserved.
-          </p>
-          <p className="text-primary-foreground/50 text-sm">
-            Built for the future of AI talent
-          </p>
+        <div className="border-t border-primary-foreground/10">
+          <div className="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-primary-foreground/40 text-sm">
+              © {currentYear} KoviraAI. All rights reserved.
+            </p>
+            <motion.p 
+              className="text-primary-foreground/40 text-sm flex items-center gap-2"
+              animate={{ opacity: [0.4, 0.7, 0.4] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+              Built for the future of AI talent
+            </motion.p>
+          </div>
         </div>
       </div>
     </footer>
