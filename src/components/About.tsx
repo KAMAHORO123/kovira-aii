@@ -53,29 +53,28 @@ const About = () => {
   };
 
   return (
-    <section id="about" className="py-28 md:py-36 bg-background relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 gradient-mesh" />
-      <div className="absolute inset-0 dots-pattern opacity-50" />
+    <section id="about" className="py-24 md:py-32 bg-background relative overflow-hidden">
+      {/* Minimal background decoration */}
+      <div className="absolute inset-0 gradient-mesh opacity-30" />
       
-      {/* Floating accent */}
+      {/* Subtle floating accent */}
       <motion.div
         animate={{ 
-          y: [-20, 20, -20],
-          opacity: [0.1, 0.2, 0.1]
+          y: [-15, 15, -15],
+          opacity: [0.05, 0.08, 0.05]
         }}
-        transition={{ duration: 8, repeat: Infinity }}
-        className="absolute top-20 right-0 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px]"
+        transition={{ duration: 10, repeat: Infinity }}
+        className="absolute top-20 right-0 w-[350px] h-[350px] bg-accent/8 rounded-full blur-[100px]"
       />
       
       <div className="container mx-auto px-6 relative z-10" ref={ref}>
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-20">
+        <div className="max-w-3xl mx-auto text-center mb-16">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-sm uppercase tracking-wider mb-6"
+            className="inline-block px-4 py-1.5 rounded-full bg-accent/5 border border-accent/10 text-accent font-medium text-sm uppercase tracking-wider mb-8"
           >
             About KoviraAI
           </motion.span>
@@ -95,14 +94,12 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg md:text-xl text-muted-foreground leading-relaxed"
           >
-            KoviraAI is dedicated to bridging the gap between exceptional AI talent 
-            and innovative companies. We believe in creating meaningful connections 
-            that drive technological advancement across industries.
+            Kovira AI is a next generation platform connecting top professionals, students, and experts with companies seeking AI and advanced tech talent. We create meaningful connections that drive technological advancement across industries.
           </motion.p>
         </div>
 
         {/* Image + Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-20 items-center mb-16">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -148,9 +145,7 @@ const About = () => {
               Empowering the next generation of AI innovation
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Our platform brings together the brightest minds in artificial intelligence, 
-              machine learning, and data science. We're not just a talent network — we're 
-              building the infrastructure for the AI-powered future.
+              Our platform brings together top professionals, students, and experts with companies seeking AI and advanced tech talent. We're building the infrastructure for projects shaping the future of artificial intelligence.
             </p>
             <div className="grid grid-cols-2 gap-4 pt-4">
               <div className="flex items-center gap-3">

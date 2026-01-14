@@ -34,7 +34,7 @@ const Features = () => {
     {
       icon: Briefcase,
       title: "Job Posting System",
-      description: "Post and discover AI-focused job opportunities globally",
+      description: "Post and discover AI focused job opportunities globally",
       status: "Coming Soon"
     },
     {
@@ -46,7 +46,7 @@ const Features = () => {
     {
       icon: Wand2,
       title: "Smart Matching",
-      description: "AI-powered matching engine to connect talent with opportunities",
+      description: "AI powered matching engine to connect talent with opportunities",
       status: "Coming Soon"
     },
     {
@@ -75,29 +75,29 @@ const Features = () => {
   };
 
   return (
-    <section id="features" className="py-28 md:py-36 bg-background relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute top-0 right-0 w-1/2 h-1/2 gradient-mesh opacity-50" />
+    <section id="features" className="py-24 md:py-32 bg-background relative overflow-hidden">
+      {/* Minimal background decorations */}
+      <div className="absolute top-0 right-0 w-1/2 h-1/2 gradient-mesh opacity-20" />
       <motion.div 
         initial={{ opacity: 0, rotate: -10 }}
-        animate={isInView ? { opacity: 0.1, rotate: 0 } : {}}
+        animate={isInView ? { opacity: 0.05, rotate: 0 } : {}}
         transition={{ duration: 1 }}
-        className="absolute -right-40 top-1/3 w-[500px] h-[500px]"
+        className="absolute -right-40 top-1/3 w-[400px] h-[400px]"
       >
-        <img src={abstractShapes} alt="" className="w-full h-full object-contain" />
+        <img src={abstractShapes} alt="" className="w-full h-full object-contain opacity-30" />
       </motion.div>
       
       <div className="container mx-auto px-6 relative z-10" ref={ref}>
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-20">
+        <div className="max-w-3xl mx-auto text-center mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-accent/10 to-cyan-500/10 border border-accent/20 mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/5 border border-accent/10 mb-8"
           >
             <Rocket className="w-4 h-4 text-accent" />
-            <span className="text-accent font-semibold text-sm uppercase tracking-wider">What's Next</span>
+            <span className="text-accent font-medium text-sm uppercase tracking-wider">What's Next</span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -133,7 +133,7 @@ const Features = () => {
                 y: -6,
                 transition: { duration: 0.2 }
               }}
-              className="group relative p-8 rounded-3xl bg-card border border-border hover:border-accent/30 transition-all duration-300 overflow-hidden"
+              className="group relative p-8 rounded-2xl bg-card border border-border/50 hover:border-accent/20 transition-all duration-300 overflow-hidden"
             >
               {/* Shimmer effect on hover */}
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -195,7 +195,7 @@ const Features = () => {
               Payment Integration
             </h3>
             <p className="text-white/70 max-w-lg mx-auto mb-8 text-lg">
-              Secure payment gateway for courses, premium services, and more—coming in future versions.
+              Secure payment gateway for courses, premium services, and more coming in future versions.
             </p>
             <motion.a 
               href="#join" 

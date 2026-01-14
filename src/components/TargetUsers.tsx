@@ -66,33 +66,32 @@ const TargetUsers = () => {
   };
 
   return (
-    <section id="users" className="py-28 md:py-36 relative overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0 animated-gradient opacity-5" />
-      <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 via-secondary/30 to-background" />
+    <section id="users" className="py-24 md:py-32 relative overflow-hidden">
+      {/* Minimal background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary/10" />
       
-      {/* Background image */}
+      {/* Subtle background image */}
       <motion.div 
         initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 0.08 } : { opacity: 0 }}
+        animate={isInView ? { opacity: 0.04 } : { opacity: 0 }}
         transition={{ duration: 1 }}
         className="absolute inset-0 flex items-center justify-center"
       >
         <img 
           src={globalNetworkImage} 
           alt="" 
-          className="w-[800px] h-[800px] object-contain"
+          className="w-[700px] h-[700px] object-contain"
         />
       </motion.div>
 
       <div className="container mx-auto px-6 relative z-10" ref={ref}>
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-20">
+        <div className="max-w-3xl mx-auto text-center mb-16">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-sm uppercase tracking-wider mb-6"
+            className="inline-block px-4 py-1.5 rounded-full bg-accent/5 border border-accent/10 text-accent font-medium text-sm uppercase tracking-wider mb-8"
           >
             Who We Serve
           </motion.span>
@@ -130,7 +129,7 @@ const TargetUsers = () => {
                 y: -8,
                 transition: { duration: 0.3, ease: "easeOut" }
               }}
-              className="group relative p-8 rounded-3xl bg-card/80 backdrop-blur-sm border border-border overflow-hidden hover:border-accent/40 transition-all duration-300 hover:shadow-2xl"
+              className="group relative p-8 rounded-2xl bg-card/90 backdrop-blur-sm border border-border/50 overflow-hidden hover:border-accent/20 transition-all duration-300 hover:shadow-lg"
             >
               {/* Animated gradient overlay */}
               <motion.div 

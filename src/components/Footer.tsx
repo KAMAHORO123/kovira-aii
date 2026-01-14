@@ -58,8 +58,7 @@ const Footer = () => {
               </motion.a>
               
               <p className="text-primary-foreground/70 mb-8 max-w-sm leading-relaxed text-lg">
-                Connecting the world's top AI talent with innovative companies. 
-                Building the future of AI workforce, one connection at a time.
+                A next generation platform connecting top professionals, students, and experts with companies seeking AI and advanced tech talent.
               </p>
               
               {/* Contact email */}
